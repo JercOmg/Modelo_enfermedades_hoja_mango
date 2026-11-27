@@ -1,0 +1,19 @@
+﻿# PyTorch NO está aquí a propósito (en Colab ya viene instalado y no hay que reemplazarlo).
+# En una PC propia, instalarlo PRIMERO desde el índice CUDA (versión usada: torch 2.14.1, torchvision 0.29.1):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
+# Luego: pip install -r requirements.txt
+timm==1.0.30
+scikit-learn==1.9.1
+pandas==3.1.0
+numpy==2.5.4
+scipy==1.18.1
+matplotlib==3.11.2
+seaborn==0.13.2
+pillow==13.0.0
+imagehash==4.3.2
+kagglehub==1.0.3
+optuna==5.0.0
+flwr==1.42.0
+jupyter==1.1.1
+ipykernel==7.4.0
+nbconvert==7.17.2

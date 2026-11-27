@@ -1,0 +1,10 @@
+label,train,val,test,total
+Anthracnose,343,72,71,486
+Bacterial Canker,350,76,74,500
+Cutting Weevil,348,76,76,500
+Die Back,345,73,75,493
+Gall Midge,351,74,75,500
+Healthy,348,73,79,500
+Powdery Mildew,351,74,75,500
+Sooty Mould,348,75,77,500
+TOTAL,2784,593,602,3979

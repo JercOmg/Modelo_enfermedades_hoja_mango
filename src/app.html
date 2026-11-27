@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probar el modelo · Hojas de mango</title>
+<style>
+  :root {
+    --fondo: #f6f5ee; --panel: #ffffff; --tinta: #15241c; --suave: #55645b; --linea: #d8dccd;
+    --verde: #1f6b45; --verde-claro: #e3eee5; --barra: #2f7d57; --barra-2: #b9c6ba; --aviso: #8a4308; --aviso-fondo: #fbeddc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #111a15; --panel: #18231d; --tinta: #eaf0e8; --suave: #a5b4a9; --linea: #2d3b33;
+      --verde: #7fcfa3; --verde-claro: #1f3429; --barra: #5fb487; --barra-2: #3a4a41; --aviso: #f2c08a; --aviso-fondo: #38281a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 24px 20px 48px; }
+  header { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: baseline; justify-content: space-between; margin-bottom: 20px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0; }
+  h2 { font-size: 17px; margin: 0 0 10px; }
+  p { margin: 0; }
+  .suave { color: var(--suave); font-size: 14px; }
+  #estado { font-size: 14px; padding: 5px 12px; border-radius: 99px; background: var(--aviso-fondo); color: var(--aviso); }
+  #estado.listo { background: var(--verde-claro); color: var(--verde); }
+  .cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: start; }
+  @media (max-width: 820px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  .panel { background: var(--panel); border: 1px solid var(--linea); border-radius: 14px; padding: 20px; }
+  .panel + .panel { margin-top: 20px; }
+
+  #zona { display: block; border: 2px dashed var(--verde); border-radius: 12px; padding: 30px 18px; text-align: center; cursor: pointer; background: var(--verde-claro); }
+  #zona strong { display: block; font-size: 19px; margin-bottom: 4px; }
+  #zona.encima { outline: 3px solid var(--verde); }
+  #archivo { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  #archivo:focus-visible + #zona { outline: 3px solid var(--verde); outline-offset: 2px; }
+
+  .minis { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+  .minis button { border: 1px solid var(--linea); border-radius: 10px; background: var(--fondo); color: inherit; padding: 0 0 6px; font: 12px/1.25 inherit; font-family: inherit; cursor: pointer; overflow: hidden; }
+  .minis button[aria-pressed="true"] { border-color: var(--verde); box-shadow: 0 0 0 2px var(--verde); }
+  .minis button:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
+  .minis img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 5px; }
+  .minis span { display: block; padding: 0 5px; }
+  button:disabled { opacity: .5; cursor: wait; }
+
+  #vacio { text-align: center; color: var(--suave); padding: 70px 10px; }
+  .fotos { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+  figure { margin: 0; flex: 1 1 150px; min-width: 0; }
+  figure img { display: block; width: 100%; height: 190px; object-fit: contain; background: var(--fondo); border-radius: 10px; }
+  figcaption { font-size: 13px; color: var(--suave); margin-top: 4px; }
+  #clase { font-size: 32px; font-weight: 650; line-height: 1.15; }
+  #clase small { font-size: 17px; font-weight: 400; color: var(--suave); }
+  #veredicto { margin: 10px 0 18px; padding: 10px 14px; border-radius: 10px; background: var(--verde-claro); color: var(--tinta); }
+  #veredicto.dudoso { background: var(--aviso-fondo); color: var(--aviso); }
+  #real { margin: -8px 0 16px; font-weight: 600; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+  li { display: grid; grid-template-columns: minmax(0, 190px) 1fr 64px; gap: 12px; align-items: center; font-size: 15px; }
+  li .pista { display: none; }
+  li .riel { height: 14px; border-radius: 0 4px 4px 0; background: transparent; border-left: 1px solid var(--linea); }
+  li .riel i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--barra-2); min-width: 1px; }
+  li:first-child { font-weight: 600; }
+  li:first-child .riel i { background: var(--barra); }
+  li .p { text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 480px) { li { grid-template-columns: minmax(0, 120px) 1fr 58px; } }
+  #error { color: var(--aviso); background: var(--aviso-fondo); border-radius: 10px; padding: 10px 14px; }
+  footer { margin-top: 22px; }
+  footer p + p { margin-top: 6px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>¿Qué tiene esta hoja de mango?</h1>
+    <p id="estado" role="status">Cargando el modelo…</p>
+  </header>
+
+  <div class="cols">
+    <div>
+      <section class="panel">
+        <input type="file" id="archivo" accept="image/jpeg,image/png,image/webp,image/bmp" disabled>
+        <label id="zona" for="archivo">
+          <strong>Elegir una foto</strong>
+          <span>o arrastrarla aquí, o pegarla con Ctrl + V</span>
+        </label>
+        <p class="suave" style="margin-top:12px">Mejor resultado: <b>una sola hoja, sobre papel blanco, con buena luz</b> y en el centro de la foto.</p>
+      </section>
+      <section class="panel">
+        <h2>Fotos del test</h2>
+        <div class="minis" id="g-test"></div>
+        <p class="suave" style="margin-top:8px">Una por clase. Los modelos no las vieron al entrenar.</p>
+      </section>
+      <section class="panel" id="p-otros">
+        <h2>No son hojas de mango</h2>
+        <div class="minis" id="g-otros"></div>
+        <p class="suave" style="margin-top:8px">Otras plantas, de especies que el modelo no vio al entrenar.</p>
+      </section>
+      <section class="panel" id="p-internet">
+        <h2>Fotos de internet</h2>
+        <div class="minis" id="g-internet"></div>
+        <p class="suave" style="margin-top:8px">Tomadas en el árbol, por otras personas: muestran el límite del modelo.</p>
+      </section>    </div>
+
+    <section class="panel" aria-live="polite">
+      <p id="vacio">El resultado aparece aquí.</p>
+      <p id="error" hidden></p>
+      <div id="resultado" hidden>
+        <div class="fotos">
+          <figure><img id="foto" alt="Foto elegida"><figcaption id="pie">Tu foto</figcaption></figure>
+          <figure><img id="recorte" alt="Recorte cuadrado que recibe el modelo"><figcaption>Lo que ve el modelo (cuadrado central)</figcaption></figure>
+        </div>
+        <p id="clase"></p>
+        <p id="pista" class="suave"></p>
+        <p id="veredicto"></p>
+        <p id="real" hidden></p>
+        <ol id="barras"></ol>
+      </div>
+    </section>
+  </div>
+
+  <footer class="suave">
+    <p>El modelo se entrenó con fotos de una hoja sobre fondo claro. Con otras fotos <b>puede equivocarse, incluso con mucha confianza</b>. <span id="limite">Siempre elige una de las 8 clases: no sabe decir que algo no es una hoja de mango.</span></p>
+    <p>Swin-T, promedio de 5 modelos de la validación cruzada. Las fotos no salen de esta computadora.</p>
+  </footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const pct = p => p >= 0.9995 ? "100 %" : (100 * p).toFixed(1).replace(".", ",") + " %";
+let listo = false, pedido = 0, urlFoto = null, version = 1;
+
+function mostrarError(texto) {
+  $("error").textContent = texto; $("error").hidden = false;
+  $("resultado").hidden = true; $("vacio").hidden = true;
+}
+
+function pintar(r, ejemplo) {
+  const g = r.clases[0];
+  $("error").hidden = $("vacio").hidden = true; $("resultado").hidden = false;
+  $("recorte").src = r.recorte;
+  $("pie").textContent = ejemplo ? "Foto: " + ejemplo.credito : "Tu foto";
+  $("clase").textContent = g.es + " ";
+  const en = document.createElement("small"); en.textContent = g.clase; $("clase").append(en);
+  const otro = g.clase === "Otro";
+  if (otro) en.textContent = "";
+  $("pista").textContent = otro ? g.pista
+    : "En el dataset se ve así: " + g.pista.charAt(0).toLowerCase() + g.pista.slice(1);
+  $("veredicto").className = r.segura && !otro ? "" : "dudoso";
+  $("veredicto").textContent = otro && r.segura
+    ? "Confianza: " + pct(g.p) + ". Si es una hoja de mango, prueba con otra foto: una hoja sola, sobre fondo claro."
+    : r.segura
+    ? "Confianza: " + pct(g.p) + "."
+    : "No estoy seguro (confianza " + pct(g.p) + ", menos de " + Math.round(100 * r.umbral) + " %). Prueba con otra foto: una hoja sola, sobre fondo claro.";
+  $("real").hidden = !ejemplo;
+  if (ejemplo) {
+    const ok = ejemplo.real === g.clase;
+    $("real").textContent = "Etiqueta de la foto: " + ejemplo.real_es + ". " + (ok ? "El modelo acierta." : otro ? "El modelo no la reconoce." : "El modelo falla.");
+  }
+  $("barras").replaceChildren(...r.clases.map(c => {
+    const li = document.createElement("li"), n = document.createElement("span"), riel = document.createElement("span"),
+          i = document.createElement("i"), p = document.createElement("span");
+    n.textContent = c.es; riel.className = "riel"; i.style.width = (100 * c.p) + "%"; riel.append(i);
+    p.className = "p"; p.textContent = pct(c.p); li.append(n, riel, p);
+    return li;
+  }));
+  if (matchMedia("(max-width: 820px)").matches) $("resultado").scrollIntoView({ block: "start" });
+}
+
+async function predecir(blob, ejemplo) {
+  if (!listo) return;
+  if (blob.size > 25 * 1024 * 1024) return mostrarError("La foto debe pesar menos de 25 MB.");
+  const mio = ++pedido;
+  document.querySelectorAll(".minis button").forEach(b => b.setAttribute("aria-pressed", String(!!ejemplo && b.dataset.id === ejemplo.id)));
+  try {
+    const res = await fetch("/predecir", { method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: blob });
+    const r = await res.json();
+    if (mio !== pedido) return;                       // llegó otra foto mientras tanto
+    if (!res.ok) return mostrarError(r.error);
+    if (urlFoto) URL.revokeObjectURL(urlFoto);
+    urlFoto = URL.createObjectURL(blob); $("foto").src = urlFoto;
+    pintar(r, ejemplo);
+  } catch {
+    if (mio === pedido) mostrarError("Se perdió la conexión con el programa. Vuelve a abrir ProbarModelo.bat y recarga esta página.");
+  }
+}
+
+function boton(e) {
+  const b = document.createElement("button"), im = document.createElement("img"), s = document.createElement("span");
+  b.type = "button"; b.disabled = true; b.dataset.id = e.id; b.setAttribute("aria-pressed", "false");
+  im.src = "/ejemplo/" + e.id.split("/").map(encodeURIComponent).join("/"); im.alt = ""; s.textContent = e.real_es;
+  b.append(im, s); b.title = e.credito;
+  b.onclick = async () => predecir(await (await fetch(im.src)).blob(), e);
+  return b;
+}
+
+async function esperarModelo() {
+  try {
+    const e = await (await fetch("/estado")).json();
+    if (!$("g-test").childElementCount) {
+      for (const x of e.ejemplos) $("g-" + x.grupo).append(boton(x));
+      for (const g of ["internet", "otros"]) $("p-" + g).hidden = !$("g-" + g).childElementCount;
+    }
+    if (e.error) { $("estado").textContent = "No se pudo cargar el modelo"; return mostrarError(e.error); }
+    version = e.version;
+    if (e.listo) {
+      listo = true; $("archivo").disabled = false;
+      document.querySelectorAll(".minis button").forEach(b => b.disabled = false);
+      $("estado").className = "listo"; $("estado").textContent = "Modelo listo (versión " + version + ") · " + e.equipo;
+      if (version === 2) $("limite").textContent = "Cuando algo no se parece a las hojas del dataset responde «No la reconozco». También le pasa con muchas hojas de mango reales fotografiadas en el árbol (26 de 36 en nuestra prueba).";
+      return;
+    }
+  } catch { $("estado").textContent = "Esperando al programa…"; }
+  setTimeout(esperarModelo, 700);
+}
+
+$("archivo").onchange = ev => { if (ev.target.files[0]) predecir(ev.target.files[0]); ev.target.value = ""; };
+addEventListener("dragover", ev => { ev.preventDefault(); $("zona").classList.add("encima"); });
+addEventListener("dragleave", ev => { if (!ev.relatedTarget) $("zona").classList.remove("encima"); });
+addEventListener("drop", ev => {
+  ev.preventDefault(); $("zona").classList.remove("encima");
+  const f = ev.dataTransfer.files[0]; if (f) predecir(f);
+});
+addEventListener("paste", ev => {
+  const f = [...ev.clipboardData.files].find(x => x.type.startsWith("image/")); if (f) predecir(f);
+});
+esperarModelo();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "run": "swin_t_baseline",
+  "model": "swin_t",
+  "epochs": 10,
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "batch_size": 16,
+  "accum_steps": 2,
+  "patience": 3,
+  "seed": 42,
+  "epochs_trained": 10,
+  "train_time_min": 4.4,
+  "val_loss": 0.0,
+  "val_acc": 1.0,
+  "val_precision_macro": 1.0,
+  "val_recall_macro": 1.0,
+  "val_f1_macro": 1.0
+}

@@ -1,0 +1,25 @@
+{
+  "world": 1,
+  "lote_por_proceso": 16,
+  "lote_global": 16,
+  "imagenes": 640,
+  "pasos": 80,
+  "segundos": 156.10644936561584,
+  "log": [
+    {
+      "epoca": 1,
+      "train_loss": 0.9725232124328613,
+      "train_acc": 0.778124988079071,
+      "seg": 77.98993706703186
+    },
+    {
+      "epoca": 2,
+      "train_loss": 0.37730589509010315,
+      "train_acc": 0.893750011920929,
+      "seg": 156.05359530448914
+    }
+  ],
+  "ranks_identicos": true,
+  "MB_por_proceso_por_paso": 0.0,
+  "MB_gradiente": 16.071184
+}

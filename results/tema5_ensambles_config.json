@@ -1,0 +1,49 @@
+{
+  "Homogéneo": {
+    "miembros": [
+      "densenet121_baseline",
+      "densenet121_hyperband"
+    ],
+    "pesos_voting": {
+      "densenet121_baseline": 0.0,
+      "densenet121_hyperband": 1.0
+    },
+    "stacking_C": 10.0,
+    "stacking_modelo": "models/tema5_stacking_homogeneo.joblib"
+  },
+  "Heterogéneo": {
+    "miembros": [
+      "densenet121_hyperband",
+      "resnet50_baseline",
+      "efficientnet_b0_baseline"
+    ],
+    "pesos_voting": {
+      "densenet121_hyperband": 1.0,
+      "resnet50_baseline": 0.0,
+      "efficientnet_b0_baseline": 0.0
+    },
+    "stacking_C": 10.0,
+    "stacking_modelo": "models/tema5_stacking_heterogeneo.joblib"
+  },
+  "Híbrido": {
+    "miembros": [
+      "densenet_homogeneo",
+      "resnet50_baseline",
+      "efficientnet_b0_baseline",
+      "vit_b16_baseline",
+      "swin_t_baseline"
+    ],
+    "pesos_voting": {
+      "densenet_homogeneo": 0.0,
+      "resnet50_baseline": 0.0,
+      "efficientnet_b0_baseline": 0.0,
+      "vit_b16_baseline": 0.0,
+      "swin_t_baseline": 1.0
+    },
+    "stacking_C": 100.0,
+    "stacking_modelo": "models/tema5_stacking_hibrido.joblib",
+    "nivel_1": {
+      "densenet_homogeneo": "soft voting de densenet121_baseline y densenet121_hyperband"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "pasos": 5,
+  "lote_global": 16,
+  "max_cambio_pesos_por_entrenar": 0.6999708414077759,
+  "max_dif_pesos_1vs2_procesos": 2.384185791015625e-07,
+  "checksums_rank_w2": [
+    15681.36359238479,
+    15681.36359238479
+  ],
+  "ranks_identicos_w2": true
+}

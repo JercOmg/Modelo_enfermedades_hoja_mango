@@ -1,0 +1,7 @@
+prueba,val_acc
+Azar (8 clases),0.125
+Solo tamaño de imagen,0.32
+Borde: regresión logística,0.833
+Borde: random forest,0.853
+Borde: ResNet50,0.93
+Imagen completa: ResNet50 base,0.988

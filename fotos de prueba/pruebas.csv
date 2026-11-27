@@ -1,0 +1,19 @@
+foto,qué es,real,v1,v1_conf,v2,v2_conf
+1_gan/gan_Anthracnose.jpg,Hoja inventada por la GAN (se le pidió «antracnosis»). No existe.,Anthracnose,Anthracnose,0.99997884,Anthracnose,0.9989875
+1_gan/gan_Bacterial Canker.jpg,Hoja inventada por la GAN (se le pidió «cancro bacteriano»). No existe.,Bacterial Canker,Bacterial Canker,0.9999941,Bacterial Canker,0.9997164
+1_gan/gan_Cutting Weevil.jpg,Hoja inventada por la GAN (se le pidió «gorgojo cortador»). No existe.,Cutting Weevil,Cutting Weevil,0.9998654,Cutting Weevil,0.99040854
+1_gan/gan_Die Back.jpg,Hoja inventada por la GAN (se le pidió «muerte regresiva»). No existe.,Die Back,Die Back,0.99992913,Die Back,0.99997795
+1_gan/gan_Gall Midge.jpg,Hoja inventada por la GAN (se le pidió «mosquito de las agallas»). No existe.,Gall Midge,Gall Midge,0.99997395,Gall Midge,0.9933378
+1_gan/gan_Healthy.jpg,Hoja inventada por la GAN (se le pidió «hoja sana»). No existe.,Healthy,Healthy,0.7591713,Healthy,0.779514
+1_gan/gan_Powdery Mildew.jpg,Hoja inventada por la GAN (se le pidió «oídio»). No existe.,Powdery Mildew,Powdery Mildew,0.99931204,Powdery Mildew,0.8045276
+1_gan/gan_Sooty Mould.jpg,Hoja inventada por la GAN (se le pidió «fumagina»). No existe.,Sooty Mould,Sooty Mould,0.99991053,Sooty Mould,0.98259246
+2_otro_fondo/Gall_Midge_sobre_Bacterial_Canker.jpg,Hoja con mosquito de las agallas (test) pegada sobre el fondo de una foto de cancro bacteriano.,Gall Midge,Bacterial Canker,0.9735797,Gall Midge,0.9985908
+2_otro_fondo/Bacterial_Canker_sobre_Anthracnose.jpg,Hoja con cancro bacteriano (test) pegada sobre el fondo de una foto de antracnosis.,Bacterial Canker,Anthracnose,0.58143705,Bacterial Canker,0.99991673
+2_otro_fondo/Healthy_sobre_madera.jpg,Hoja sana (test) pegada sobre una mesa de madera.,Healthy,Healthy,0.9996929,Healthy,0.9999089
+2_otro_fondo/Anthracnose_sobre_papel.jpg,Hoja con antracnosis (test) pegada sobre papel blanco.,Anthracnose,Anthracnose,0.999905,Anthracnose,0.9999689
+3_transformadas/Anthracnose_girada_90.jpg,"La foto de antracnosis del test, girada 90°.",Anthracnose,Anthracnose,0.9999924,Anthracnose,0.99999297
+3_transformadas/Anthracnose_oscura.jpg,"La foto de antracnosis del test, con poca luz.",Anthracnose,Anthracnose,0.99498653,Anthracnose,0.9999509
+3_transformadas/Anthracnose_borrosa.jpg,"La foto de antracnosis del test, desenfocada.",Anthracnose,Anthracnose,0.9941603,Otro,0.7857143
+3_transformadas/Anthracnose_blanco_y_negro.jpg,"La foto de antracnosis del test, en blanco y negro.",Anthracnose,Anthracnose,0.96728116,Anthracnose,0.82142866
+3_transformadas/Anthracnose_baja_resolucion.jpg,"La foto de antracnosis del test, a 32 × 32 píxeles.",Anthracnose,Die Back,0.38890478,Otro,0.9998164
+3_transformadas/Anthracnose_zoom.jpg,"La foto de antracnosis del test, con zoom a la mitad.",Anthracnose,Anthracnose,0.99991643,Anthracnose,0.99918556

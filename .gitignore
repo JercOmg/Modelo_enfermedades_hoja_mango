@@ -1,0 +1,39 @@
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Datos (se descargan con kagglehub; nunca se suben)
+data/
+*.zip
+kaggle.json
+splits/synthetic/
+
+# Checkpoints de modelos (pesados)
+models/*
+!models/.gitkeep
+*.pt
+*.pth
+*.ckpt
+
+# Resultados pesados (las métricas CSV/PNG sí se versionan)
+results/**/*.npy
+optuna*.db
+mlruns/
+lightning_logs/
+
+# Configuración local de Claude Code y archivos temporales de Word
+.claude/
+~$*
+
+# Fotos sueltas de "fotos de prueba" (agregadas a mano, sin licencia registrada).
+# Las subcarpetas 1_gan, 2_otro_fondo, 3_transformadas y 4_internet sí se suben (créditos en 4_internet/fuentes.csv).
+fotos de prueba/*.jpg
+fotos de prueba/*.jpeg
+fotos de prueba/*.png
+fotos de prueba/*.webp

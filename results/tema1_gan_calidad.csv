@@ -1,0 +1,5 @@
+comparación,n,FID,KID×1000
+"train vs. val (real vs. real, referencia)",598,44.73061094790342,1.6253566168000333
+train vs. generadas,598,66.18809138207567,16.79227843771482
+train vs. generadas,2800,45.972057630542295,15.469817136023378
+val vs. generadas (fotos que la GAN no vio),598,85.86773278904884,20.227849375244816
